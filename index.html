@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>inline font-face</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
+    <link rel="preload" as="font" crossorigin="anonoymous" href="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/DancingScript-Regular.woff2?v=1696584248346">
     <style>
       @font-face {
         font-family: "Dancing Script";
@@ -15,25 +16,14 @@
         font-family: "Dancing Script", sans-serif;
       }
     </style>
-    <link
-      rel="stylesheet"
-      href="/style.css"
-      media="print"
-      onload="this.media='all'"
-    />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <div class="header">&nbsp;</div>
     <p>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam ac orci
-      dictum, dictum augue nec, semper sapien. Etiam efficitur a nisl sed
-      semper. Nam et venenatis risus, eget consequat odio. Praesent at purus
-      ligula. Pellentesque tincidunt lorem at augue mattis blandit. Cras at
-      ipsum augue. Duis vestibulum, ex eu commodo tristique, sem dui cursus
-      lorem, quis sollicitudin leo sem et dui. Integer nec pellentesque nisi.
-      Aliquam fringilla quam neque, eget volutpat nisi pharetra ac. Pellentesque
-      habitant morbi tristique senectus et netus et malesuada fames ac turpis
-      egestas.
+      This page waits for the CSS file <strong>style.css</strong> to finish
+      downloading before it starts downloading the font file, even if it
+      discovered the font file immediately.
     </p>
     <div class="fancy">
       <p>
