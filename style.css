@@ -74,24 +74,6 @@ table tbody td:nth-child(2n) {
   font-weight: 600;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 4rem;
-}
-
-.column-title {
-  font-weight: bold;
-  align-self: center;
-  text-align: center;
-}
-
-.spacer {
-  min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-}
-
 @media screen and (prefers-color-scheme: dark) {
   body {
     background-color: #1f1f1f;
@@ -116,6 +98,13 @@ table tbody td:nth-child(2n) {
   }
 }
 
+.header {
+  background-color: palegreen;
+}
+
+.footer {
+  background-color: cyan;
+}
 
 /*
 IHWx9qeAlUtrRqaLqcJxe1wH9RMcNIp2BSbKYsZw9z/WkB6K8U58gQe+n3dDUdN3
