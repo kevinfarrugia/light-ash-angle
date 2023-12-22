@@ -1047,11 +1047,11 @@
     <script>
       document.getElementById("btn").addEventListener("click", () => {
         document.body.style = "touch-action: none";
-        document.getElementById("status").innerText = "touch-action: none";
+        document.getElementById("status").textContent = "touch-action: none";
 
         setTimeout(() => {
           document.body.style = "touch-action: auto";
-          document.getElementById("status").innerText = "touch-action: auto";
+          document.getElementById("status").textContent = "touch-action: auto";
         }, 1000);
       });
     </script>
