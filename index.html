@@ -3,15 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>pointer-events causing reflow</title>
+    <title>touch-action causing reflow</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <p>
-      Click the below button to set `touch-action: none` on the `document.body`
-      element. After 1 second, it reverts back to `touch-action: auto`. Observe
-      the performance panel and note the significant <i>Recalculate Style</i>.
+      <strong
+        >Click the below button to set `touch-action: none` on the
+        `document.body` element. After 1 second, it reverts back to
+        `touch-action: auto`. Observe the performance panel and note the
+        <i>Forced Reflow</i>.</strong
+      >
     </p>
     <div class="buttons">
       <button id="btn">Click Me!</button>
@@ -1053,6 +1056,4 @@
       });
     </script>
   </body>
-</html>
-</body>
 </html>
