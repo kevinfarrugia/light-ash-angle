@@ -10,16 +10,16 @@
   <body>
     <p>
       <strong
-        >Click the below button to set `position: absolute` on the
+        >Click the below button to set `display: flex` on the
         `document.body` element. After 1 second, it reverts back to
-        `position: static`. Observe the performance panel and note the
+        `display: block`. Observe the performance panel and note the
         <i>Recalculate Style</i>.</strong
       >
     </p>
     <div class="buttons">
       <button id="btn">Click Me!</button>
     </div>
-    <span id="status">position: static</span>
+    <span id="status">display: block</span>
     <div class="grid">
       <div>
         <span>Lorem</span>
@@ -1046,12 +1046,12 @@
     </div>
     <script>
       document.getElementById("btn").addEventListener("click", () => {
-        document.body.style = "position: absolute";
-        document.getElementById("status").textContent = "position: absolute";
+        document.body.style = "display: flex";
+        document.getElementById("status").textContent = "display: flex";
 
         setTimeout(() => {
-          document.body.style = "position: static";
-          document.getElementById("status").textContent = "position: static";
+          document.body.style = "display: block";
+          document.getElementById("status").textContent = "display: block";
         }, 1000);
       });
     </script>
