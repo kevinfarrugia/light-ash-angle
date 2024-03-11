@@ -1049,6 +1049,14 @@
         document.body.style = "touch-action: none";
         document.getElementById("status").textContent = "touch-action: none";
 
+        performance.mark("touchAction:start");
+        requestAnimationFrame(() =>
+          setTimeout(() => {
+            performance.mark("touchAction:end");
+            performance.measure("touchAction", "touchAction:start", "touchAction:end");
+          })
+        );
+
         setTimeout(() => {
           document.body.style = "touch-action: auto";
           document.getElementById("status").textContent = "touch-action: auto";
