@@ -3,69 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>content-visibility: auto</title>
+    <title>runTaskWhenIdle</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.mjs"></script>
   </head>
   <body>
-    <div>
-      <ul class="_list_1hjti_1">
-        <li class="_item_aybb8_1">
-          <h3 class="_itemTitle_aybb8_11">Lorem ipsum dolor sit amet</h3>
-          <img
-            src="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
-            alt="Image of a kitten"
-            width="200"
-            height="300"
-            class="_thumbnail_aybb8_15"
-          />
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
-            euismod, nisl eget ultricies aliquam, nunc nisl aliquet nunc, quis
-            aliquam nosl eget ultricies aliquam, nunc nisl aliquet nunc, quis
-            aliquam no.
-          </p>
-          <input type="button" class="_button_4xwkx_1" value="Add to Cart" />
-        </li>
-      </ul>
-      <ul class="_list_1hjti_1" style="content-visibility: auto">
-        <li class="_item_aybb8_1">
-          <h3 class="_itemTitle_aybb8_11">Lorem ipsum dolor sit amet</h3>
-          <img
-            src="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
-            alt="Image of a kitten"
-            width="200"
-            height="300"
-            class="_thumbnail_aybb8_15"
-          />
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
-            euismod, nisl eget ultricies aliquam, nunc nisl aliquet nunc, quis
-            aliquam nosl eget ultricies aliquam, nunc nisl aliquet nunc, quis
-            aliquam no.
-          </p>
-          <input type="button" class="_button_4xwkx_1" value="Add to Cart" />
-        </li>
-      </ul>
-      <ul class="_list_1hjti_1" style="content-visibility: auto">
-        <li class="_item_aybb8_1">
-          <h3 class="_itemTitle_aybb8_11">Lorem ipsum dolor sit amet</h3>
-          <img
-            src="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
-            alt="Image of a kitten"
-            width="200"
-            height="300"
-            class="_thumbnail_aybb8_15"
-          />
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
-            euismod, nisl eget ultricies aliquam, nunc nisl aliquet nunc, quis
-            aliquam nosl eget ultricies aliquam, nunc nisl aliquet nunc, quis
-            aliquam no.
-          </p>
-          <input type="button" class="_button_4xwkx_1" value="Add to Cart" style="min-width: 150vw" />
-        </li>
-      </ul>
-    </div>
+    <header>
+    <h1>
+      Demo: runTaskWhenIdle
+    </h1>
+    </header>
+    <main>
+      <div class="config">
+        <div class="instructions">
+          <h2>Instructions</h2>
+          <ol>
+            <li>Use the controls below to add latency.</li>
+            <li>Check the console to check when task wrapped in <code>runTaskWhenIdle</code> are executed.</li>
+          </ol>
+        </div>
+        <h2>Customize main thread blocking time</h2>
+        <div class="control">
+          <div class="range">
+            <label
+              >Blocking time
+              <em id="blocking-time-value"></em
+            ></label>
+            <input
+              id="blocking-time"
+              type="range"
+              value="0"
+              min="0"
+              max="2000"
+            />
+            <span class="low">0</span>
+            <span class="high">2000</span>
+          </div>
+        </div>
+      </div>
+    </main>
   </body>
 </html>
