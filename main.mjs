@@ -15,23 +15,19 @@ function periodicBlock() {
   );
   const max = Number(document.querySelector("#periodic-blocking-amount").max);
 
+  const value = Math.round(performance.now() / 1000);
+  performance.mark(`Queued task #${value}`);
+  runTaskWhenIdle(() => {
+    performance.mark(`Execute task #${value}`);
+  }, { ensureTasksRun: true });
+
   block(Math.random() * amount);
 
-  // Randomly block (based on amount) ten times per interval.
-  setTimeout(periodicBlock, (INTERVAL / 10));
+  // randomly block every interval
+  setTimeout(periodicBlock, Math.random() * INTERVAL);
 }
 
 function initialize() {
-  setInterval(() => {
-    const value = Math.round(performance.now() / 1000);
-    console.log(`${performance.now()}: Queued task #${value}`);
-    runTaskWhenIdle(
-      () => {
-        console.log(`${performance.now()}: Execute task #${value}`);
-      }
-    );
-  }, INTERVAL);
-
   periodicBlock();
 }
 
