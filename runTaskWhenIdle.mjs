@@ -30,3 +30,5 @@ export function runTaskWhenIdle(task, { timeout, ensureTasksRun } = {}) {
     );
   }
 }
+
+// TODO: the advantange of managing a queue is that we only have one visibility change event listener
