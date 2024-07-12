@@ -17,19 +17,18 @@ function periodicBlock() {
 
   block(Math.random() * amount);
 
-  // Randomly block (based on amount) three times per revolution.
-  setTimeout(periodicBlock, Math.random() * (INTERVAL / 3));
+  // Randomly block (based on amount) ten times per interval.
+  setTimeout(periodicBlock, (INTERVAL / 10));
 }
 
 function initialize() {
   setInterval(() => {
-    const value = performance.now();
-  console.log("Queued task")
+    const value = Math.round(performance.now() / 1000);
+    console.log(`${performance.now()}: Queued task #${value}`);
     runTaskWhenIdle(
       () => {
-        console.log(value);
-      },
-      { ensureTasksRun: true }
+        console.log(`${performance.now()}: Execute task #${value}`);
+      }
     );
   }, INTERVAL);
 

@@ -6,7 +6,7 @@ const queueMicrotask = (task) => Promise.resolve().then(task);
  * 1. Uses a polyfill if the native function is not available.
  * 2. Can guarantee that the task is executed if the page is unloaded.
  */
-export function runTaskWhenIdle(task, { timeout, ensureTasksRun = false }) {
+export function runTaskWhenIdle(task, { timeout, ensureTasksRun } = {}) {
   const idleCallbackHandle = rIC(task, { timeout });
   // execute the task when the page is unloaded
   if (ensureTasksRun) {
