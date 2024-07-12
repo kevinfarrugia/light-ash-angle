@@ -10,9 +10,7 @@
   </head>
   <body>
     <header>
-    <h1>
-      Demo: runTaskWhenIdle
-    </h1>
+      <h1>Demo: runTaskWhenIdle</h1>
     </header>
     <main>
       <div class="config">
@@ -20,8 +18,15 @@
           <h2>Instructions</h2>
           <ol>
             <li>Use the controls below to add latency.</li>
-            <li>Record a performance trace to check when tasks wrapped in <code>runTaskWhenIdle</code> are executed. A new task is created every 3000ms.</li>
-            <li>Navigate <a href="https://google.com">away</a> to test if task executes when the page is unloaded.</li>
+            <li>
+              Record a performance trace to check when tasks wrapped in
+              <code>runTaskWhenIdle</code> are executed. A new task is created
+              every 3000ms.
+            </li>
+            <li>
+              Navigate <a href="https://google.com">away</a> to test if task
+              executes when the page is unloaded.
+            </li>
           </ol>
         </div>
         <h2>Introduce periodic main thread blocking</h2>
@@ -41,14 +46,12 @@
         </div>
       </div>
       <div>
-        <p>
-          Paste the below snippet in the console to view the PerformanceMark timings.
-        </p>
-        <pre><code>new PerformanceObserver((entryList) =&gt; {
-  for (const entry of entryList.getEntries()) {
-      console.log(entry);    
-  }
-}).observe({ type: &quot;mark&quot;, buffered: true});</code></pre>
+        <table id="results">
+          <tr>
+            <th>Task</th>
+            <th>Start Time</th>
+          </tr>
+        </table>
       </div>
     </main>
   </body>

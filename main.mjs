@@ -2,6 +2,10 @@ import { runTaskWhenIdle } from "./runTaskWhenIdle.mjs";
 
 const INTERVAL = 3000;
 
+let value = 0;
+
+const results = document.getElementById("results");
+
 function block(blockingTime = 0) {
   const blockingStart = performance.now();
   while (performance.now() < blockingStart + blockingTime) {
@@ -15,11 +19,16 @@ function periodicBlock() {
   );
   const max = Number(document.querySelector("#periodic-blocking-amount").max);
 
-  const value = Math.round(performance.now() / 1000);
-  performance.mark(`Queued task #${value}`);
-  runTaskWhenIdle(() => {
-    performance.mark(`Execute task #${value}`);
-  }, { ensureTasksRun: true });
+  value += 1;
+  
+  results.insertAdjacentHTML("afterend", `<tr><td>Queue #${value}</td><td>${performance.now()}</td></tr>`);
+  
+  runTaskWhenIdle(
+    () => {
+      results.insertAdjacentHTML("afterend", `<tr><td>Execute #${value}</td><td>${performance.now()}</td></tr>`);
+    },
+    { ensureTasksRun: true }
+  );
 
   block(Math.random() * amount);
 
