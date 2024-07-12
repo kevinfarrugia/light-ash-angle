@@ -1,12 +1,39 @@
 import { runTaskWhenIdle } from "./runTaskWhenIdle.mjs";
 
-const input = $(`#blocking-time`);
-const value = $(`#blocking-time-value`);
+const INTERVAL = 3000;
 
-setInterval(() => {
-  console.log(value)
-}, 5000);
+function block(blockingTime = 0) {
+  const blockingStart = performance.now();
+  while (performance.now() < blockingStart + blockingTime) {
+    // Block...
+  }
+}
 
-runTaskWhenIdle(() => {
-  console.log("A");
-});
+function periodicBlock() {
+  const amount = Number(
+    document.querySelector("#periodic-blocking-amount").value
+  );
+  const max = Number(document.querySelector("#periodic-blocking-amount").max);
+
+  block(Math.random() * amount);
+
+  // Randomly block (based on amount) three times per revolution.
+  setTimeout(periodicBlock, Math.random() * (INTERVAL / 3));
+}
+
+function initialize() {
+  setInterval(() => {
+    const value = performance.now();
+  console.log("Queued task")
+    runTaskWhenIdle(
+      () => {
+        console.log(value);
+      },
+      { ensureTasksRun: true }
+    );
+  }, INTERVAL);
+
+  periodicBlock();
+}
+
+initialize();

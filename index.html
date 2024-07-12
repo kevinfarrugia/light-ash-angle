@@ -20,25 +20,23 @@
           <h2>Instructions</h2>
           <ol>
             <li>Use the controls below to add latency.</li>
-            <li>Check the console to check when task wrapped in <code>runTaskWhenIdle</code> are executed.</li>
+            <li>Check the console to check when task wrapped in <code>runTaskWhenIdle</code> are executed. A new task is created every 3000ms.</li>
+            <li>Navigate <a href="https://google.com">away</a> to test if task executes when the page is idle.</li>
           </ol>
         </div>
-        <h2>Customize main thread blocking time</h2>
+        <h2>Introduce periodic main thread blocking</h2>
         <div class="control">
           <div class="range">
-            <label
-              >Blocking time
-              <em id="blocking-time-value"></em
-            ></label>
+            <label>Frequency</label>
             <input
-              id="blocking-time"
+              id="periodic-blocking-amount"
               type="range"
               value="0"
               min="0"
-              max="2000"
+              max="1000"
             />
-            <span class="low">0</span>
-            <span class="high">2000</span>
+            <span class="low">Never</span>
+            <span class="high">Often</span>
           </div>
         </div>
       </div>
