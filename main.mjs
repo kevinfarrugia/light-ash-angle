@@ -1,6 +1,6 @@
 import { runTaskWhenIdle } from "./runTaskWhenIdle.mjs";
 
-const INTERVAL = 3000;
+const INTERVAL = 5000;
 
 let value = 0;
 
@@ -21,16 +21,19 @@ function periodicBlock() {
 
   value += 1;
   
-  results.insertAdjacentHTML("afterend", `<tr><td>Queue #${value}</td><td>${performance.now()}</td></tr>`);
+  results.insertAdjacentHTML("beforeend", `<tr><td>Queue #${value}</td><td>${performance.now()}</td></tr>`);
   
   runTaskWhenIdle(
     () => {
-      results.insertAdjacentHTML("afterend", `<tr><td>Execute #${value}</td><td>${performance.now()}</td></tr>`);
+      results.insertAdjacentHTML("beforeend", `<tr><td>Execute #${value}</td><td>${performance.now()}</td></tr>`);
     },
     { ensureTasksRun: true }
   );
 
-  block(Math.random() * amount);
+  // yield to the main thread to allow the browser to paint visual updates before blocking
+  setTimeout(() => {
+    block(Math.random() * amount);    
+  })
 
   // randomly block every interval
   setTimeout(periodicBlock, Math.random() * INTERVAL);
