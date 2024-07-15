@@ -1,4 +1,4 @@
-import { IdleInit } from "./idleInit.mjs";
+import { createIdleScript } from "./idleScript.mjs";
 
 const INTERVAL = 1000;
 
@@ -24,10 +24,12 @@ function periodicBlock() {
 
   results.insertAdjacentHTML(
     "beforeend",
-    `<tr><td>Queue: #${value}</td><td>${Math.round(performance.now())}</td></tr>`
+    `<tr><td>Queue: #${value}</td><td>${Math.round(
+      performance.now()
+    )}</td></tr>`
   );
 
-  const idleScript = new IdleInit(
+  const [init] = createIdleScript(
     ((v) => () => {
       results.insertAdjacentHTML(
         "beforeend",
@@ -39,12 +41,11 @@ function periodicBlock() {
   // yield to the main thread to allow the browser to paint visual updates before blocking
   setTimeout(() => {
     block(amount);
+    // if urgent, execute the script immediately after unblocking
+    if (isUrgent) {
+      init();
+    }
   });
-  
-  
-  if (isUrgent) {
-    idleScript.init();
-  }
 
   // block periodically
   setTimeout(periodicBlock, INTERVAL);
