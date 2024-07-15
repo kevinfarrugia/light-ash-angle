@@ -23,9 +23,9 @@ function periodicBlock() {
   
   results.insertAdjacentHTML("beforeend", `<tr><td>Queue #${value}</td><td>${performance.now()}</td></tr>`);
   
-  new IdleInit((v) => {
+  new IdleInit(((v) => {
     results.insertAdjacentHTML("beforeend", `<tr><td>Init #${v}</td><td>${performance.now()}</td></tr>`);  
-  });
+  })(value));
   
   // yield to the main thread to allow the browser to paint visual updates before blocking
   setTimeout(() => {
