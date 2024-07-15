@@ -18,22 +18,35 @@ function periodicBlock() {
     document.querySelector("#periodic-blocking-amount").value
   );
   const max = Number(document.querySelector("#periodic-blocking-amount").max);
+  const isUrgent = document.querySelector("#is-urgent").checked;
 
   value += 1;
-  
-  results.insertAdjacentHTML("beforeend", `<tr><td>Queue #${value}</td><td>${Math.round(performance.now())}</td></tr>`);
-  
-  const idleScript = new IdleInit(((v) => {
-    results.insertAdjacentHTML("beforeend", `<tr><td>Init #${v}</td><td>${Math.round(performance.now())}</td></tr>`);  
-  })(value));
-  
+
+  results.insertAdjacentHTML(
+    "beforeend",
+    `<tr><td>Queue: #${value}</td><td>${Math.round(performance.now())}</td></tr>`
+  );
+
+  const idleScript = new IdleInit(
+    ((v) => () => {
+      results.insertAdjacentHTML(
+        "beforeend",
+        `<tr><td>Exec: #${v}</td><td>${Math.round(performance.now())}</td></tr>`
+      );
+    })(value)
+  );
+
   // yield to the main thread to allow the browser to paint visual updates before blocking
   setTimeout(() => {
     block(amount);
+  });
+  
+  
+  if (isUrgent) {
     idleScript.init();
-  })
+  }
 
-  // randomly block every interval
+  // block periodically
   setTimeout(periodicBlock, INTERVAL);
 }
 

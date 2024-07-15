@@ -17,7 +17,9 @@
         <div class="instructions">
           <h2>Instructions</h2>
           <ol>
-            <li>Use the controls below to add latency.</li>
+            <li>Use the controls below to add blocking time.</li>
+            <li>Notice that when the main thread is busy, tasks are not executed immediately.</li>
+            <li>Use the checkbox to guarantee that the task is executed before the next one is queued (<i>Urgent</i>).</li>
           </ol>
         </div>
       </div>
@@ -35,6 +37,9 @@
           <span class="low">Never</span>
           <span class="high">Often</span>
         </div>
+      </div>
+      <div class="control">
+        <label><input type="checkbox" id="is-urgent" />Is Urgent?</label>
       </div>
       <div>
         <table id="results">

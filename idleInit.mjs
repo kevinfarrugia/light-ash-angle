@@ -10,6 +10,7 @@ export class IdleInit {
         this.callback = callback;
         this.idleHandle = rIC(() => {
             this.callback();
+            console.log("rIC");
             this.isInitialized = true;
         });
     }
@@ -18,6 +19,7 @@ export class IdleInit {
      */
     init() {
         if (!this.isInitialized) {
+            console.log("init");
             this.cancleIdleInit();
         }
         this.callback();
