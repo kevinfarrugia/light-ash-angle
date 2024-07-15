@@ -29,7 +29,7 @@ function periodicBlock() {
     )}</td></tr>`
   );
 
-  const [init] = createIdleScript(
+  const {initScript} = createIdleScript(
     ((v) => () => {
       results.insertAdjacentHTML(
         "beforeend",
@@ -38,14 +38,12 @@ function periodicBlock() {
     })(value)
   );
   
-  console.log(init);
-
   // yield to the main thread to allow the browser to paint visual updates before blocking
   setTimeout(() => {
     block(amount);
     // if urgent, execute the script immediately after unblocking
     if (isUrgent) {
-      init();
+      initScript();
     }
   });
 
