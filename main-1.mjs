@@ -1,6 +1,6 @@
 import { IdleInit } from "./idleInit.mjs";
 
-const INTERVAL = 3000;
+const INTERVAL = 1000;
 
 let value = 0;
 
@@ -21,15 +21,16 @@ function periodicBlock() {
 
   value += 1;
   
-  results.insertAdjacentHTML("beforeend", `<tr><td>Queue #${value}</td><td>${performance.now()}</td></tr>`);
+  results.insertAdjacentHTML("beforeend", `<tr><td>Queue #${value}</td><td>${Math.round(performance.now())}</td></tr>`);
   
-  new IdleInit(((v) => {
-    results.insertAdjacentHTML("beforeend", `<tr><td>Init #${v}</td><td>${performance.now()}</td></tr>`);  
+  const idleScript = new IdleInit(((v) => {
+    results.insertAdjacentHTML("beforeend", `<tr><td>Init #${v}</td><td>${Math.round(performance.now())}</td></tr>`);  
   })(value));
   
   // yield to the main thread to allow the browser to paint visual updates before blocking
   setTimeout(() => {
-    block(amount);    
+    block(amount);
+    idleScript.init();
   })
 
   // randomly block every interval
