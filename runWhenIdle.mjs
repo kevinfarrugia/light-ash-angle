@@ -1,4 +1,4 @@
-import { cIC, rIC } from "./idle-callback-polyfill.mjs";
+import { cIC, rIC } from "./idleCallbackPolyfill.mjs";
 
 // microtasks are executed immediately after the current task and until the microtask queue is empty
 const queueMicrotask = (task) => Promise.resolve().then(task);
