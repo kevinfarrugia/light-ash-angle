@@ -37,6 +37,8 @@ function periodicBlock() {
       );
     })(value)
   );
+  
+  console.log(init);
 
   // yield to the main thread to allow the browser to paint visual updates before blocking
   setTimeout(() => {
