@@ -21,7 +21,7 @@ const createIdleScript = (callback) => {
   const initScript = () => {
     if (!isInitialized) {
       cancelScript();
-      callback();
+      wrappedCallback();
     }
   };
 
